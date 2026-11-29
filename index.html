@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tiffin Tales – Food Ordering</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="adminlink" href="#admin">Admin</a>
+  <button class="themebtn" id="theme" aria-label="Switch light or dark theme">🌓</button>
+  <h1>Tiffin Tales</h1>
+  <p>Home-style meals, cooked fresh and delivered hot. Pick your dishes, adjust quantities and check out in seconds.</p>
+</div></header>
+
+<main class="wrap">
+  <section aria-label="Menu">
+    <div class="tools">
+      <input type="search" id="search" placeholder="Search dishes" aria-label="Search dishes">
+      <label class="vegtoggle"><input type="checkbox" id="vegonly"> <span class="dot"></span> Veg only</label>
+    <select id="sort" aria-label="Sort dishes"><option value="">Sort: Recommended</option><option value="pl">Price: low to high</option><option value="ph">Price: high to low</option><option value="r">Top rated</option></select>
+    </div>
+    <h2 class="sec">Popular right now</h2>
+    <div class="pop" id="popular"></div>
+    <h2 class="sec">Menu</h2>
+    <div class="filters" id="filters"></div>
+    <div class="menu" id="menu"></div>
+    <section class="history" id="history" aria-label="Past orders"></section>
+  </section>
+  <aside class="cart" id="cart" aria-label="Your order">
+    <h2>Your order</h2>
+    <div id="items"></div>
+    <div class="coupon"><input id="coupon" placeholder="Coupon code" aria-label="Coupon code"><button id="apply">Apply</button></div>
+    <p class="cmsg" id="cmsg"></p>
+    <div class="tip" id="tip" aria-label="Tip for the delivery partner"></div>
+    <div class="sum" id="sum"></div>
+    <button class="order" id="place" disabled>Place order</button>
+    <div id="confirm" aria-live="polite"></div>
+  </aside>
+</main>
+<dialog id="dlg"><form id="form" novalidate>
+  <h2 style="margin:0">Delivery details</h2>
+  <label for="nm">Full name</label><input id="nm" autocomplete="name"><div class="err" id="e-nm"></div>
+  <label for="ph">Mobile number</label><input id="ph" inputmode="numeric" maxlength="10" autocomplete="tel"><div class="err" id="e-ph"></div>
+  <label for="ad">Delivery address</label><textarea id="ad" rows="3"></textarea><div class="err" id="e-ad"></div>
+  <label for="note">Note for the kitchen (optional)</label><input id="note" placeholder="Less spicy, no onion…" maxlength="80">
+  <label for="pay">Payment</label><select id="pay"><option>Cash on delivery</option><option>UPI</option><option>Card</option></select>
+  <div class="actions"><button type="button" class="ghost" id="cancel">Cancel</button><button class="order" type="submit">Confirm order</button></div>
+</form></dialog>
+<div class="toast" id="toast" role="status"></div>
+<section class="wrap adminbox" id="admin" hidden><h2>Admin: incoming orders</h2><p class="rating">Demo view. A real admin page needs a login and the backend API.</p><div id="adminlist"></div><a href="#">Back to menu</a></section>
+<button class="fab" id="fab">View order (0)</button>
+
+<script src="script.js"></script>
+</body>
+</html>
